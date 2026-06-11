@@ -1,0 +1,430 @@
+<template>
+    <div class="shell">
+
+        <main class="page">
+
+            <section class="left-panel">
+                <!-- Swapped to reference the Kia image asset -->
+                <img src={kiaCar} alt="Kia Vehicle" class="bg-img"/>
+                <div class="overlay"></div>
+                <div class="overlay-side"></div>
+
+                <div class="left-content">
+                    <div class="top-block">
+                        <div class="chip">
+                            <span class="chip-dot"></span>
+                            <span class="chip-txt">Limited Edition Program</span>
+                        </div>
+
+                        <!-- Brand Title Matched for Kia -->
+                        <h1 class="hero-title">
+                            LANDERS <span class="gold">&times;</span><br/>KIA
+                        </h1>
+
+                        <div class="divider-bar"></div>
+
+                        <p class="hero-sub">
+                            Exclusive car discount registration program for
+                            Landers members. <br/> Drive home a brand new Kia on
+                            premium member-only terms.
+                        </p>
+
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-num">100</div>
+                                <div class="stat-lbl">Slots Only</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-num">2</div>
+                                <div class="stat-lbl">Models</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-num">16</div>
+                                <div class="stat-lbl">Branches</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="promo-card">
+                        <div class="promo-header">
+                            <div class="promo-icon">&#9670;</div>
+                            <div class="promo-title">Promo Mechanics</div>
+                        </div>
+                        <ul class="promo-list">
+                            <li class="promo-item">
+                                <span class="bullet">&#x25B8;</span>
+                                <span>First <strong>100 registered applicants</strong> qualify for the exclusive discount.</span>
+                            </li>
+                            <li class="promo-item">
+                                <span class="bullet">&#x25B8;</span>
+                                <span>Qualified members receive an <strong>email confirmation</strong>.</span>
+                            </li>
+                            <li class="promo-item">
+                                <span class="bullet">&#x25B8;</span>
+                                <span>Only confirmed participants may claim the offer.</span>
+                            </li>
+                            <li class="promo-item">
+                                <span class="bullet">&#x25B8;</span>
+                                <span>Visit your <strong>nearest Kia Motors branch</strong> to avail.</span>
+                            </li>
+                            <li class="promo-item">
+                                <span class="bullet">&#x25B8;</span>
+                                <span>Bring your <strong>confirmation email</strong> for validation.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="right-panel">
+                <div class="right-inner">
+
+                    <template if:true={isForm}>
+                        <div class="card">
+
+                            <div class="eyebrow">Member Registration</div>
+                            <!-- Title adjusted for Kia -->
+                            <h2 class="card-title">Reserve your Kia</h2>
+                            <p class="card-sub">Fill in your details to secure your slot.</p>
+
+                            <div class="step-progress">
+                                <div class="step-node">
+                                    <div class={activeStep1}>1</div>
+                                    <div class={activeName1}>Details</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class={activeStep2}>2</div>
+                                    <div class={activeName2}>Preference</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class="step-circle">3</div>
+                                    <div class="step-name">Review</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class="step-circle">4</div>
+                                    <div class="step-name">Done</div>
+                                </div>
+                            </div>
+
+                            <template if:true={errorMessage}>
+                                <p class="error-msg">{errorMessage}</p>
+                            </template>
+                            
+                            <template if:true={isStepDetails}>
+                                <div class="form-section">Membership ID</div>
+                                <div class="membership-field">
+                                    <lightning-input
+                                        label=""
+                                        data-field="memberId"
+                                        value={form.memberId}
+                                        onchange={handleChange}
+                                        onblur={handleMemberIdBlur}
+                                        placeholder="1020XXXXXXXXXX"
+                                        message-when-value-missing="Required"
+                                        variant="label-hidden">
+                                    </lightning-input>
+
+                                    <template if:true={memberIdChecking}>
+                                        <p class="member-status checking">&#x29D7; Verifying membership ID…</p>
+                                    </template>
+                                    <template if:true={memberIdValid}>
+                                        <p class="member-status valid">&#10003; Membership ID verified</p>
+                                    </template>
+                                    <template if:true={memberIdInvalid}>
+                                        <p class="member-status invalid">&#10007; Membership ID not found. Please check and try again.</p>
+                                    </template>
+                                    <template if:true={memberIdDuplicate}>
+                                        <p class="member-status invalid">&#10007; This Membership ID has already been registered for this promo.</p>
+                                    </template>
+                                </div>
+
+                                <div class="form-section">Personal Information</div>
+
+                                <label class="for-others-label">
+                                    <input
+                                        type="checkbox"
+                                        class="for-others-checkbox"
+                                        checked={applyingForOthers}
+                                        onchange={handleApplyingForOthersChange}
+                                    />
+                                    <span class="for-others-text">I am registering on behalf of someone else</span>
+                                </label>
+
+                                <template if:true={showRelationship}>
+                                    <div class="relationship-field">
+                                        <lightning-combobox
+                                            label="Relationship to Member"
+                                            data-field="relationship"
+                                            value={form.relationship}
+                                            placeholder="Select relationship..."
+                                            options={relationshipOptions}
+                                            onchange={handleChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                </template>
+
+                                <div class="grid">
+                                    <lightning-input
+                                        label="First Name"
+                                        data-field="firstName"
+                                        value={form.firstName}
+                                        onchange={handleChange}
+                                        placeholder="Juan"
+                                        disabled={nameFieldsDisabled}
+                                        class={nameFieldClass}>
+                                    </lightning-input>
+
+                                    <lightning-input
+                                        label="Middle Name"
+                                        data-field="middleName"
+                                        value={form.middleName}
+                                        onchange={handleChange}
+                                        placeholder="Optional"
+                                        disabled={nameFieldsDisabled}
+                                        class={nameFieldClass}>
+                                    </lightning-input>
+
+                                    <lightning-input
+                                        label="Last Name"
+                                        data-field="lastName"
+                                        value={form.lastName}
+                                        onchange={handleChange}
+                                        placeholder="Dela Cruz"
+                                        disabled={nameFieldsDisabled}
+                                        class={nameFieldClass}>
+                                    </lightning-input>
+
+                                    <lightning-input
+                                        label="Phone"
+                                        data-field="phone"
+                                        value={form.phone}
+                                        onchange={handleChange}
+                                        placeholder="09XX XXX XXXX">
+                                    </lightning-input>
+                                    
+                                    <template if:true={phoneError}>
+                                        <p class="error-msg phone-error">{phoneError}</p>
+                                    </template>
+
+                                    <lightning-input
+                                        label="Email"
+                                        type="email"
+                                        data-field="email"
+                                        value={form.email}
+                                        onchange={handleChange}
+                                        class="full"
+                                        placeholder="juan@email.com">
+                                    </lightning-input>
+                                    <template if:true={emailError}>
+                                        <p class="error-msg">{emailError}</p>
+                                    </template>
+                                </div>
+
+                                <div class="actions">
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Next"
+                                        onclick={handleNextDetails}
+                                        class="next-btn-right">
+                                    </lightning-button>
+                                </div>
+                            </template>
+
+                            <template if:true={isStepPreference}>
+                                <div class="form-section">Car Model</div>
+                                <div class="car-cards">
+                                   <template for:each={carCards} for:item="car">
+                                    <div key={car.value}
+                                        data-value={car.value}
+                                        class={car.cardClass}
+                                        onclick={handleCarSelect}>
+                                        <div class="car-card-name">{car.label}</div>
+                                        <div class="car-card-badge">Limited Offer</div>
+                                        <div class="car-card-price-wrapper">
+                                            <span class="car-card-original-price">{car.originalPrice}</span>
+                                            <span class="car-card-discount-price">{car.price}</span>
+                                        </div>
+                                    </div>
+                                </template>
+                                </div>
+
+                                <div class="form-section">Preference</div>
+                                <div class="grid">
+                                    <lightning-combobox
+                                        label="Preferred Landers Store"
+                                        data-field="preferredStore"
+                                        value={form.preferredStore}
+                                        placeholder="Select branch..."
+                                        options={branchOptions}
+                                        onchange={handleChange}>
+                                    </lightning-combobox>
+                                    <lightning-input
+                                        label="Preferred Visit Date"
+                                        type="date"
+                                        data-field="visitDate"
+                                        value={form.visitDate}
+                                        onchange={handleChange}>
+                                    </lightning-input>
+                                </div>
+
+                                <div class="form-section">Where did you hear about this promo?</div>
+                                <div class="grid">
+                                    <div class="full">
+                                        <lightning-combobox
+                                            label="Promo Source"
+                                            data-field="promoSource"
+                                            value={form.promoSource}
+                                            placeholder="Select an option..."
+                                            options={promoSourceOptions}
+                                            onchange={handleChange}>
+                                        </lightning-combobox>
+                                    </div>
+                                </div>
+
+                                <div class="actions">
+                                    <lightning-button
+                                        label="Back"
+                                        onclick={handleBackPreference}>
+                                    </lightning-button>
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Review"
+                                        onclick={handleNextPreference}
+                                        class="next-btn-right">
+                                    </lightning-button>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                    <template if:true={isReview}>
+                        <div class="card">
+                            <div class="eyebrow">Step 3 of 4</div>
+                            <h2 class="card-title">Confirm your registration</h2>
+                            <p class="card-sub">Please review your details before submitting.</p>
+
+                            <div class="step-progress">
+                                <div class="step-node">
+                                    <div class="step-circle done">&#10003;</div>
+                                    <div class="step-name">Details</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class="step-circle done">&#10003;</div>
+                                    <div class="step-name">Preference</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class="step-circle active">3</div>
+                                    <div class="step-name active">Review</div>
+                                </div>
+                                <div class="step-connector"></div>
+                                <div class="step-node">
+                                    <div class="step-circle">4</div>
+                                    <div class="step-name">Done</div>
+                                </div>
+                            </div>
+
+                            <div class="review">
+                                <div class="review-row">
+                                    <span class="review-lbl">Membership ID</span>
+                                    <span class="review-val">{form.memberId}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Full Name</span>
+                                    <span class="review-val">{fullName}</span>
+                                </div>
+                                <template if:true={showRelationship}>
+                                    <div class="review-row">
+                                        <span class="review-lbl">Relationship</span>
+                                        <span class="review-val">{form.relationship}</span>
+                                    </div>
+                                </template>
+                                <div class="review-row">
+                                    <span class="review-lbl">Phone</span>
+                                    <span class="review-val">{form.phone}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Email</span>
+                                    <span class="review-val">{form.email}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Preferred Store</span>
+                                    <span class="review-val">{form.preferredStore}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Car Model</span>
+                                    <span class="review-val">{carLabel}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Visit Date</span>
+                                    <span class="review-val">{form.visitDate}</span>
+                                </div>
+                                <div class="review-row">
+                                    <span class="review-lbl">Promo Source</span>
+                                    <span class="review-val">{form.promoSource}</span>
+                                </div>
+                            </div>
+
+                            <div class="full captcha-wrapper">
+                                <iframe
+                                    src={recaptchaUrl}
+                                    class="captcha-frame"
+                                    frameborder="0"
+                                    scrolling="no">
+                                </iframe>
+                            </div>
+
+                            <template if:true={errorMessage}>
+                                <p class="error-msg">{errorMessage}</p>
+                            </template>
+
+                            <div class="actions">
+                                <lightning-button
+                                    label="Back"
+                                    onclick={handleBackReview}>
+                                </lightning-button>
+
+                                <lightning-button
+                                    variant="brand"
+                                    label="Submit Registration"
+                                    onclick={handleSubmit}
+                                    class="cta-btn-custom">
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={isDone}>
+                        <div class="card card-center success-card">
+                            <div class="check-ring">
+                                <lightning-icon
+                                    icon-name="utility:check"
+                                    size="medium"
+                                    alternative-text="Done">
+                                </lightning-icon>
+                            </div>
+                            <h2 class="card-title">Registration Submitted!</h2>
+                            <p class="card-sub done-sub">
+                                Thank you! If you are among the first 100 qualified applicants,
+                                you will receive an email confirmation from the
+                                Landers &times; Kia Motors team.
+                            </p>
+                            <lightning-button
+                                variant="brand"
+                                label="Register Another Member"
+                                onclick={handleReset}
+                                class="cta-btn">
+                            </lightning-button>
+                        </div>
+                    </template>
+
+                </div>
+            </section>
+        </main>
+
+    </div>
+</template>
